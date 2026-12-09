@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Kotoba Bahasa Jepang (100 Kata)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #eef1f5;
+      --text: #18202c;
+      --muted: #5a6577;
+      --border: #d9e0ea;
+      --accent: #1d4ed8;
+      --accent-soft: #e8effe;
+      --ok: #15803d;
+      --ok-soft: #e7f8ed;
+      --bad: #b91c1c;
+      --bad-soft: #fdecec;
+      --warn: #a16207;
+      --warn-soft: #fef6dc;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: -6px -6px 12px;
+    }
+
+    header > * {
+      margin: 6px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tab-btn + .tab-btn {
+      margin-left: 4px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Deck selector */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .deck-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      min-height: 44px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .deck-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .deck-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .deck-count {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 4px -4px;
+    }
+
+    .toolbar-group > * {
+      margin: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .storage-notice {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-toggle.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-ok {
+      background: var(--ok-soft);
+      border-color: #86efac;
+      color: var(--ok);
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: #fde047;
+      color: var(--warn);
+    }
+
+    /* Flashcard */
+    .flashcard {
+      width: 100%;
+      min-height: 240px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: #fcfdff;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      position: relative;
+    }
+
+    .flashcard:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-tag {
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .status-tag.done { background: var(--ok-soft); color: var(--ok); }
+    .status-tag.pending { background: var(--surface-soft); color: var(--muted); }
+
+    [lang="ja"] {
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    }
+
+    .jp-main {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .jp-furi {
+      margin-top: 8px;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .meaning-main {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 700;
+    }
+
+    .meaning-sub {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .flip-hint {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .card-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Quiz */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: -5px -5px 9px;
+    }
+
+    .quiz-top > * {
+      margin: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .prompt-box {
+      text-align: center;
+      padding: 26px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fcfdff;
+      margin-bottom: 16px;
+    }
+
+    .prompt-jp {
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    ruby rt {
+      font-size: 0.42em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      margin-right: 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-weight: 600;
+    }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .feedback.bad { background: var(--bad-soft); color: var(--bad); }
+
+    .quiz-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Results */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .wrong-jp {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    .wrong-jp ruby rt {
+      font-size: 0.55em;
+    }
+
+    @media (hover: hover) {
+      .btn:hover { background: var(--surface-soft); }
+      .btn-primary:hover { background: #1e40af; }
+      .btn-ok:hover { background: #d4f3df; }
+      .btn-warn:hover { background: #fdefc3; }
+      .opt-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Latihan 100 Kotoba Bahasa Jepang</h1>
+      <nav class="tabs" aria-label="Menu utama">
+        <button class="tab-btn active" id="tabFlashcard" type="button">Flashcard</button>
+        <button class="tab-btn" id="tabQuiz" type="button">Soal Pilihan Ganda</button>
+      </nav>
+    </header>
+
+    <!-- MENU 1: FLASHCARD -->
+    <section id="viewFlashcard" class="panel" aria-label="Menu Flashcard">
+      <div class="deck-grid" id="deckGrid"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span class="pill" id="deckProgress">Hafal: 0 / 0</span>
+          <span class="pill" id="cardPosition">Kartu 1 / 1</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-toggle" id="btnShuffle" type="button" aria-pressed="false">Acak: OFF</button>
+          <button class="btn" id="btnResetDeck" type="button">Reset Hafal Deck</button>
+        </div>
+      </div>
+
+      <p class="storage-notice hidden" id="storageNotice" role="status"></p>
+
+      <div class="flashcard" id="flashcard" role="button" tabindex="0">
+        <div class="card-badges">
+          <span id="cardTypeLabel"></span>
+          <span class="status-tag pending" id="cardStatusTag">Belum hafal</span>
+        </div>
+        <div id="cardBody" aria-live="polite" aria-atomic="true"></div>
+        <div class="flip-hint" id="flipHint">Ketuk kartu untuk melihat arti</div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn" id="btnPrev" type="button">Kembali</button>
+        <button class="btn btn-warn" id="btnUnmemorized" type="button">Belum Hafal</button>
+        <button class="btn btn-ok" id="btnMemorized" type="button">Sudah Hafal</button>
+        <button class="btn btn-primary" id="btnNext" type="button">Selanjutnya</button>
+      </div>
+    </section>
+
+    <!-- MENU 2: SOAL PILIHAN GANDA -->
+    <section id="viewQuiz" class="panel hidden" aria-label="Menu Soal Pilihan Ganda">
+      <div id="quizIntro">
+        <p>
+          Total <strong>100 soal</strong> dari seluruh tipe kotoba. Urutan soal dan posisi
+          <strong>3 opsi jawaban</strong> diacak setiap kali mulai. Timer berjalan sampai soal ke-100 selesai.
+        </p>
+        <button class="btn btn-primary" id="btnStartQuiz" type="button">Mulai 100 Soal</button>
+      </div>
+
+      <div id="quizActive" class="hidden">
+        <div class="quiz-top">
+          <span class="pill" id="quizCounter">Soal 1 / 100</span>
+          <span class="pill" id="quizTimer">Waktu: 00:00</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-jp" id="quizPrompt" lang="ja"></div>
+        </div>
+
+        <div class="options" id="quizOptions"></div>
+        <div class="feedback hidden" id="quizFeedback"></div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-primary hidden" id="btnQuizNext" type="button">Soal Berikutnya</button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="hidden">
+        <div class="score-grid">
+          <div class="stat-card">
+            <div class="stat-label">Skor</div>
+            <div class="stat-value" id="resScore">0 / 100</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Nilai</div>
+            <div class="stat-value" id="resPercent">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Waktu Selesai</div>
+            <div class="stat-value" id="resTime">00:00</div>
+          </div>
+        </div>
+
+        <div id="wrongListWrap"></div>
+
+        <div style="margin-top: 16px;">
+          <button class="btn btn-primary" id="btnRetryQuiz" type="button">Ulangi (Acak Baru)</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const KOTOBA = [
+      // Subjek (1-8)
+      { id: 1, deck: "subjek", group: "subjek", kana: "わたし", kanji: "私", ruby: "<ruby>私<rt>わたし</rt></ruby>", meaning: "saya", isKatakana: false },
+      { id: 2, deck: "subjek", group: "subjek", kana: "わたしたち", kanji: "私達", ruby: "<ruby>私達<rt>わたしたち</rt></ruby>", meaning: "kami", isKatakana: false },
+      { id: 3, deck: "subjek", group: "subjek", kana: "せんせい", kanji: "先生", ruby: "<ruby>先生<rt>せんせい</rt></ruby>", meaning: "guru", isKatakana: false },
+      { id: 4, deck: "subjek", group: "subjek", kana: "がくせい", kanji: "学生", ruby: "<ruby>学生<rt>がくせい</rt></ruby>", meaning: "pelajar / mahasiswa", isKatakana: false },
+      { id: 5, deck: "subjek", group: "subjek", kana: "かいしゃいん", kanji: "会社員", ruby: "<ruby>会社員<rt>かいしゃいん</rt></ruby>", meaning: "karyawan", isKatakana: false },
+      { id: 6, deck: "subjek", group: "subjek", kana: "ともだち", kanji: "友達", ruby: "<ruby>友達<rt>ともだち</rt></ruby>", meaning: "teman", isKatakana: false },
+      { id: 7, deck: "subjek", group: "subjek", kana: "ちち", kanji: "父", ruby: "<ruby>父<rt>ちち</rt></ruby>", meaning: "ayah (sendiri)", isKatakana: false },
+      { id: 8, deck: "subjek", group: "subjek", kana: "はは", kanji: "母", ruby: "<ruby>母<rt>はは</rt></ruby>", meaning: "ibu (sendiri)", isKatakana: false },
+
+      // Keterangan Waktu: Bulan (9-20)
+      { id: 9, deck: "waktu", group: "bulan", kana: "いちがつ", kanji: "1月", ruby: "<ruby>1月<rt>いちがつ</rt></ruby>", meaning: "Januari", isKatakana: false },
+      { id: 10, deck: "waktu", group: "bulan", kana: "にがつ", kanji: "2月", ruby: "<ruby>2月<rt>にがつ</rt></ruby>", meaning: "Februari", isKatakana: false },
+      { id: 11, deck: "waktu", group: "bulan", kana: "さんがつ", kanji: "3月", ruby: "<ruby>3月<rt>さんがつ</rt></ruby>", meaning: "Maret", isKatakana: false },
+      { id: 12, deck: "waktu", group: "bulan", kana: "しがつ", kanji: "4月", ruby: "<ruby>4月<rt>しがつ</rt></ruby>", meaning: "April", isKatakana: false },
+      { id: 13, deck: "waktu", group: "bulan", kana: "ごがつ", kanji: "5月", ruby: "<ruby>5月<rt>ごがつ</rt></ruby>", meaning: "Mei", isKatakana: false },
+      { id: 14, deck: "waktu", group: "bulan", kana: "ろくがつ", kanji: "6月", ruby: "<ruby>6月<rt>ろくがつ</rt></ruby>", meaning: "Juni", isKatakana: false },
+      { id: 15, deck: "waktu", group: "bulan", kana: "しちがつ", kanji: "7月", ruby: "<ruby>7月<rt>しちがつ</rt></ruby>", meaning: "Juli", isKatakana: false },
+      { id: 16, deck: "waktu", group: "bulan", kana: "はちがつ", kanji: "8月", ruby: "<ruby>8月<rt>はちがつ</rt></ruby>", meaning: "Agustus", isKatakana: false },
+      { id: 17, deck: "waktu", group: "bulan", kana: "くがつ", kanji: "9月", ruby: "<ruby>9月<rt>くがつ</rt></ruby>", meaning: "September", isKatakana: false },
+      { id: 18, deck: "waktu", group: "bulan", kana: "じゅうがつ", kanji: "10月", ruby: "<ruby>10月<rt>じゅうがつ</rt></ruby>", meaning: "Oktober", isKatakana: false },
+      { id: 19, deck: "waktu", group: "bulan", kana: "じゅういちがつ", kanji: "11月", ruby: "<ruby>11月<rt>じゅういちがつ</rt></ruby>", meaning: "November", isKatakana: false },
+      { id: 20, deck: "waktu", group: "bulan", kana: "じゅうにがつ", kanji: "12月", ruby: "<ruby>12月<rt>じゅうにがつ</rt></ruby>", meaning: "Desember", isKatakana: false },
+
+      // Keterangan Waktu: Hari (21-27)
+      { id: 21, deck: "waktu", group: "hari", kana: "げつようび", kanji: "月曜日", ruby: "<ruby>月曜日<rt>げつようび</rt></ruby>", meaning: "Senin", isKatakana: false },
+      { id: 22, deck: "waktu", group: "hari", kana: "かようび", kanji: "火曜日", ruby: "<ruby>火曜日<rt>かようび</rt></ruby>", meaning: "Selasa", isKatakana: false },
+      { id: 23, deck: "waktu", group: "hari", kana: "すいようび", kanji: "水曜日", ruby: "<ruby>水曜日<rt>すいようび</rt></ruby>", meaning: "Rabu", isKatakana: false },
+      { id: 24, deck: "waktu", group: "hari", kana: "もくようび", kanji: "木曜日", ruby: "<ruby>木曜日<rt>もくようび</rt></ruby>", meaning: "Kamis", isKatakana: false },
+      { id: 25, deck: "waktu", group: "hari", kana: "きんようび", kanji: "金曜日", ruby: "<ruby>金曜日<rt>きんようび</rt></ruby>", meaning: "Jumat", isKatakana: false },
+      { id: 26, deck: "waktu", group: "hari", kana: "どようび", kanji: "土曜日", ruby: "<ruby>土曜日<rt>どようび</rt></ruby>", meaning: "Sabtu", isKatakana: false },
+      { id: 27, deck: "waktu", group: "hari", kana: "にちようび", kanji: "日曜日", ruby: "<ruby>日曜日<rt>にちようび</rt></ruby>", meaning: "Minggu", isKatakana: false },
+
+      // Keterangan Waktu: Tanggal (28-43)
+      { id: 28, deck: "waktu", group: "tanggal", kana: "ついたち", kanji: "1日", ruby: "<ruby>1日<rt>ついたち</rt></ruby>", meaning: "tanggal 1", isKatakana: false },
+      { id: 29, deck: "waktu", group: "tanggal", kana: "ふつか", kanji: "2日", ruby: "<ruby>2日<rt>ふつか</rt></ruby>", meaning: "tanggal 2", isKatakana: false },
+      { id: 30, deck: "waktu", group: "tanggal", kana: "みっか", kanji: "3日", ruby: "<ruby>3日<rt>みっか</rt></ruby>", meaning: "tanggal 3", isKatakana: false },
+      { id: 31, deck: "waktu", group: "tanggal", kana: "よっか", kanji: "4日", ruby: "<ruby>4日<rt>よっか</rt></ruby>", meaning: "tanggal 4", isKatakana: false },
+      { id: 32, deck: "waktu", group: "tanggal", kana: "いつか", kanji: "5日", ruby: "<ruby>5日<rt>いつか</rt></ruby>", meaning: "tanggal 5", isKatakana: false },
+      { id: 33, deck: "waktu", group: "tanggal", kana: "むいか", kanji: "6日", ruby: "<ruby>6日<rt>むいか</rt></ruby>", meaning: "tanggal 6", isKatakana: false },
+      { id: 34, deck: "waktu", group: "tanggal", kana: "なのか", kanji: "7日", ruby: "<ruby>7日<rt>なのか</rt></ruby>", meaning: "tanggal 7", isKatakana: false },
+      { id: 35, deck: "waktu", group: "tanggal", kana: "ようか", kanji: "8日", ruby: "<ruby>8日<rt>ようか</rt></ruby>", meaning: "tanggal 8", isKatakana: false },
+      { id: 36, deck: "waktu", group: "tanggal", kana: "ここのか", kanji: "9日", ruby: "<ruby>9日<rt>ここのか</rt></ruby>", meaning: "tanggal 9", isKatakana: false },
+      { id: 37, deck: "waktu", group: "tanggal", kana: "とおか", kanji: "10日", ruby: "<ruby>10日<rt>とおか</rt></ruby>", meaning: "tanggal 10", isKatakana: false },
+      { id: 38, deck: "waktu", group: "tanggal", kana: "じゅういちにち", kanji: "11日", ruby: "<ruby>11日<rt>じゅういちにち</rt></ruby>", meaning: "tanggal 11", isKatakana: false },
+      { id: 39, deck: "waktu", group: "tanggal", kana: "じゅうよっか", kanji: "14日", ruby: "<ruby>14日<rt>じゅうよっか</rt></ruby>", meaning: "tanggal 14", isKatakana: false },
+      { id: 40, deck: "waktu", group: "tanggal", kana: "じゅうごにち", kanji: "15日", ruby: "<ruby>15日<rt>じゅうごにち</rt></ruby>", meaning: "tanggal 15", isKatakana: false },
+      { id: 41, deck: "waktu", group: "tanggal", kana: "はつか", kanji: "20日", ruby: "<ruby>20日<rt>はつか</rt></ruby>", meaning: "tanggal 20", isKatakana: false },
+      { id: 42, deck: "waktu", group: "tanggal", kana: "にじゅうよっか", kanji: "24日", ruby: "<ruby>24日<rt>にじゅうよっか</rt></ruby>", meaning: "tanggal 24", isKatakana: false },
+      { id: 43, deck: "waktu", group: "tanggal", kana: "にじゅうごにち", kanji: "25日", ruby: "<ruby>25日<rt>にじゅうごにち</rt></ruby>", meaning: "tanggal 25", isKatakana: false },
+
+      // Keterangan Waktu: Jam, bagian hari, relatif, frekuensi (44-60)
+      { id: 44, deck: "waktu", group: "jam", kana: "よじ", kanji: "4時", ruby: "<ruby>4時<rt>よじ</rt></ruby>", meaning: "jam 4", isKatakana: false },
+      { id: 45, deck: "waktu", group: "jam", kana: "しちじはん", kanji: "7時半", ruby: "<ruby>7時半<rt>しちじはん</rt></ruby>", meaning: "jam 7.30", isKatakana: false },
+      { id: 46, deck: "waktu", group: "jam", kana: "くじ", kanji: "9時", ruby: "<ruby>9時<rt>くじ</rt></ruby>", meaning: "jam 9", isKatakana: false },
+      { id: 47, deck: "waktu", group: "waktu_lain", kana: "あさ", kanji: "朝", ruby: "<ruby>朝<rt>あさ</rt></ruby>", meaning: "pagi", isKatakana: false },
+      { id: 48, deck: "waktu", group: "waktu_lain", kana: "ひる", kanji: "昼", ruby: "<ruby>昼<rt>ひる</rt></ruby>", meaning: "siang", isKatakana: false },
+      { id: 49, deck: "waktu", group: "waktu_lain", kana: "ばん", kanji: "晩", ruby: "<ruby>晩<rt>ばん</rt></ruby>", meaning: "malam", isKatakana: false },
+      { id: 50, deck: "waktu", group: "waktu_lain", kana: "きょう", kanji: "今日", ruby: "<ruby>今日<rt>きょう</rt></ruby>", meaning: "hari ini", isKatakana: false },
+      { id: 51, deck: "waktu", group: "waktu_lain", kana: "きのう", kanji: "昨日", ruby: "<ruby>昨日<rt>きのう</rt></ruby>", meaning: "kemarin", isKatakana: false },
+      { id: 52, deck: "waktu", group: "waktu_lain", kana: "あした", kanji: "明日", ruby: "<ruby>明日<rt>あした</rt></ruby>", meaning: "besok", isKatakana: false },
+      { id: 53, deck: "waktu", group: "waktu_lain", kana: "せんしゅう", kanji: "先週", ruby: "<ruby>先週<rt>せんしゅう</rt></ruby>", meaning: "minggu lalu", isKatakana: false },
+      { id: 54, deck: "waktu", group: "waktu_lain", kana: "こんしゅう", kanji: "今週", ruby: "<ruby>今週<rt>こんしゅう</rt></ruby>", meaning: "minggu ini", isKatakana: false },
+      { id: 55, deck: "waktu", group: "waktu_lain", kana: "らいしゅう", kanji: "来週", ruby: "<ruby>来週<rt>らいしゅう</rt></ruby>", meaning: "minggu depan", isKatakana: false },
+      { id: 56, deck: "waktu", group: "waktu_lain", kana: "せんげつ", kanji: "先月", ruby: "<ruby>先月<rt>せんげつ</rt></ruby>", meaning: "bulan lalu", isKatakana: false },
+      { id: 57, deck: "waktu", group: "waktu_lain", kana: "らいげつ", kanji: "来月", ruby: "<ruby>来月<rt>らいげつ</rt></ruby>", meaning: "bulan depan", isKatakana: false },
+      { id: 58, deck: "waktu", group: "waktu_lain", kana: "らいねん", kanji: "来年", ruby: "<ruby>来年<rt>らいねん</rt></ruby>", meaning: "tahun depan", isKatakana: false },
+      { id: 59, deck: "waktu", group: "waktu_lain", kana: "まいあさ", kanji: "毎朝", ruby: "<ruby>毎朝<rt>まいあさ</rt></ruby>", meaning: "setiap pagi", isKatakana: false },
+      { id: 60, deck: "waktu", group: "waktu_lain", kana: "まいにち", kanji: "毎日", ruby: "<ruby>毎日<rt>まいにち</rt></ruby>", meaning: "setiap hari", isKatakana: false },
+
+      // Objek (61-82)
+      { id: 61, deck: "objek", group: "objek", kana: "ごはん", kanji: "ご飯", ruby: "ご<ruby>飯<rt>はん</rt></ruby>", meaning: "nasi / makan", isKatakana: false },
+      { id: 62, deck: "objek", group: "objek", kana: "パン", kanji: "", ruby: "パン", meaning: "roti", isKatakana: true },
+      { id: 63, deck: "objek", group: "objek", kana: "やさい", kanji: "野菜", ruby: "<ruby>野菜<rt>やさい</rt></ruby>", meaning: "sayur", isKatakana: false },
+      { id: 64, deck: "objek", group: "objek", kana: "くだもの", kanji: "果物", ruby: "<ruby>果物<rt>くだもの</rt></ruby>", meaning: "buah", isKatakana: false },
+      { id: 65, deck: "objek", group: "objek", kana: "さかな", kanji: "魚", ruby: "<ruby>魚<rt>さかな</rt></ruby>", meaning: "ikan", isKatakana: false },
+      { id: 66, deck: "objek", group: "objek", kana: "にく", kanji: "肉", ruby: "<ruby>肉<rt>にく</rt></ruby>", meaning: "daging", isKatakana: false },
+      { id: 67, deck: "objek", group: "objek", kana: "みず", kanji: "水", ruby: "<ruby>水<rt>みず</rt></ruby>", meaning: "air", isKatakana: false },
+      { id: 68, deck: "objek", group: "objek", kana: "おちゃ", kanji: "お茶", ruby: "お<ruby>茶<rt>ちゃ</rt></ruby>", meaning: "teh", isKatakana: false },
+      { id: 69, deck: "objek", group: "objek", kana: "コーヒー", kanji: "", ruby: "コーヒー", meaning: "kopi", isKatakana: true },
+      { id: 70, deck: "objek", group: "objek", kana: "ほん", kanji: "本", ruby: "<ruby>本<rt>ほん</rt></ruby>", meaning: "buku", isKatakana: false },
+      { id: 71, deck: "objek", group: "objek", kana: "しんぶん", kanji: "新聞", ruby: "<ruby>新聞<rt>しんぶん</rt></ruby>", meaning: "koran", isKatakana: false },
+      { id: 72, deck: "objek", group: "objek", kana: "ざっし", kanji: "雑誌", ruby: "<ruby>雑誌<rt>ざっし</rt></ruby>", meaning: "majalah", isKatakana: false },
+      { id: 73, deck: "objek", group: "objek", kana: "てがみ", kanji: "手紙", ruby: "<ruby>手紙<rt>てがみ</rt></ruby>", meaning: "surat", isKatakana: false },
+      { id: 74, deck: "objek", group: "objek", kana: "メール", kanji: "", ruby: "メール", meaning: "email / pesan", isKatakana: true },
+      { id: 75, deck: "objek", group: "objek", kana: "えいが", kanji: "映画", ruby: "<ruby>映画<rt>えいが</rt></ruby>", meaning: "film", isKatakana: false },
+      { id: 76, deck: "objek", group: "objek", kana: "テレビ", kanji: "", ruby: "テレビ", meaning: "TV", isKatakana: true },
+      { id: 77, deck: "objek", group: "objek", kana: "おんがく", kanji: "音楽", ruby: "<ruby>音楽<rt>おんがく</rt></ruby>", meaning: "musik", isKatakana: false },
+      { id: 78, deck: "objek", group: "objek", kana: "にほんご", kanji: "日本語", ruby: "<ruby>日本語<rt>にほんご</rt></ruby>", meaning: "bahasa Jepang", isKatakana: false },
+      { id: 79, deck: "objek", group: "objek", kana: "しゃしん", kanji: "写真", ruby: "<ruby>写真<rt>しゃしん</rt></ruby>", meaning: "foto", isKatakana: false },
+      { id: 80, deck: "objek", group: "objek", kana: "りょうり", kanji: "料理", ruby: "<ruby>料理<rt>りょうり</rt></ruby>", meaning: "masakan", isKatakana: false },
+      { id: 81, deck: "objek", group: "objek", kana: "しゅくだい", kanji: "宿題", ruby: "<ruby>宿題<rt>しゅくだい</rt></ruby>", meaning: "PR", isKatakana: false },
+      { id: 82, deck: "objek", group: "objek", kana: "サッカー", kanji: "", ruby: "サッカー", meaning: "sepak bola", isKatakana: true },
+
+      // Predikat (83-100)
+      { id: 83, deck: "predikat", group: "predikat", kana: "たべます", kanji: "食べます", ruby: "<ruby>食<rt>た</rt></ruby>べます", meaning: "makan", isKatakana: false },
+      { id: 84, deck: "predikat", group: "predikat", kana: "のみます", kanji: "飲みます", ruby: "<ruby>飲<rt>の</rt></ruby>みます", meaning: "minum", isKatakana: false },
+      { id: 85, deck: "predikat", group: "predikat", kana: "かいます", kanji: "買います", ruby: "<ruby>買<rt>か</rt></ruby>います", meaning: "membeli", isKatakana: false },
+      { id: 86, deck: "predikat", group: "predikat", kana: "よみます", kanji: "読みます", ruby: "<ruby>読<rt>よ</rt></ruby>みます", meaning: "membaca", isKatakana: false },
+      { id: 87, deck: "predikat", group: "predikat", kana: "かきます", kanji: "書きます", ruby: "<ruby>書<rt>か</rt></ruby>きます", meaning: "menulis", isKatakana: false },
+      { id: 88, deck: "predikat", group: "predikat", kana: "みます", kanji: "見ます", ruby: "<ruby>見<rt>み</rt></ruby>ます", meaning: "menonton / melihat", isKatakana: false },
+      { id: 89, deck: "predikat", group: "predikat", kana: "ききます", kanji: "聞きます", ruby: "<ruby>聞<rt>き</rt></ruby>きます", meaning: "mendengarkan", isKatakana: false },
+      { id: 90, deck: "predikat", group: "predikat", kana: "はなします", kanji: "話します", ruby: "<ruby>話<rt>はな</rt></ruby>します", meaning: "berbicara", isKatakana: false },
+      { id: 91, deck: "predikat", group: "predikat", kana: "つくります", kanji: "作ります", ruby: "<ruby>作<rt>つく</rt></ruby>ります", meaning: "membuat / memasak", isKatakana: false },
+      { id: 92, deck: "predikat", group: "predikat", kana: "とります", kanji: "撮ります", ruby: "<ruby>撮<rt>と</rt></ruby>ります", meaning: "memotret", isKatakana: false },
+      { id: 93, deck: "predikat", group: "predikat", kana: "あらいます", kanji: "洗います", ruby: "<ruby>洗<rt>あら</rt></ruby>います", meaning: "mencuci", isKatakana: false },
+      { id: 94, deck: "predikat", group: "predikat", kana: "します", kanji: "", ruby: "します", meaning: "melakukan / bermain", isKatakana: false },
+      { id: 95, deck: "predikat", group: "predikat", kana: "べんきょうします", kanji: "勉強します", ruby: "<ruby>勉強<rt>べんきょう</rt></ruby>します", meaning: "belajar", isKatakana: false },
+      { id: 96, deck: "predikat", group: "predikat", kana: "おきます", kanji: "起きます", ruby: "<ruby>起<rt>お</rt></ruby>きます", meaning: "bangun", isKatakana: false },
+      { id: 97, deck: "predikat", group: "predikat", kana: "ねます", kanji: "寝ます", ruby: "<ruby>寝<rt>ね</rt></ruby>ます", meaning: "tidur", isKatakana: false },
+      { id: 98, deck: "predikat", group: "predikat", kana: "やすみます", kanji: "休みます", ruby: "<ruby>休<rt>やす</rt></ruby>みます", meaning: "beristirahat", isKatakana: false },
+      { id: 99, deck: "predikat", group: "predikat", kana: "はじまります", kanji: "始まります", ruby: "<ruby>始<rt>はじ</rt></ruby>まります", meaning: "mulai", isKatakana: false },
+      { id: 100, deck: "predikat", group: "predikat", kana: "おわります", kanji: "終わります", ruby: "<ruby>終<rt>お</rt></ruby>わります", meaning: "selesai", isKatakana: false }
+    ];
+
+    const DECKS = [
+      { id: "subjek", label: "Subjek" },
+      { id: "waktu", label: "Keterangan Waktu" },
+      { id: "objek", label: "Objek" },
+      { id: "predikat", label: "Predikat" },
+      { id: "all", label: "Semua Kotoba" }
+    ];
+
+    const DECK_LABELS = Object.fromEntries(DECKS.map((d) => [d.id, d.label]));
+    const STORAGE_KEY = "kotoba_jp_memorized_v1";
+    const STORAGE_PROBE_KEY = "kotoba_jp_probe_v1";
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const sec = String(totalSec % 60).padStart(2, "0");
+      return `${min}:${sec}`;
+    }
+
+    function setStorageNotice(show) {
+      const el = document.getElementById("storageNotice");
+      if (!el) return;
+      if (show) {
+        el.textContent = "Progres tidak bisa disimpan di mode ini";
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    }
+
+    function probeStorage() {
+      try {
+        localStorage.setItem(STORAGE_PROBE_KEY, "1");
+        localStorage.removeItem(STORAGE_PROBE_KEY);
+        setStorageNotice(false);
+      } catch {
+        setStorageNotice(true);
+      }
+    }
+
+    function loadMemorized() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveMemorized(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+        setStorageNotice(false);
+      } catch {
+        setStorageNotice(true);
+      }
+    }
+
+    function getDeckBase(deckId) {
+      return deckId === "all" ? KOTOBA.slice() : KOTOBA.filter((k) => k.deck === deckId);
+    }
+
+    // ---------- State Flashcard ----------
+    const memorizedIds = loadMemorized();
+    let activeDeckId = "subjek";
+    let shuffleOn = false;
+    let currentDeckItems = [];
+    let cardIndex = 0;
+    let isFlipped = false;
+
+    function buildDeckItems(deckId) {
+      const base = getDeckBase(deckId);
+      if (deckId === "all") {
+        return shuffle(base);
+      }
+      return shuffleOn ? shuffle(base) : base;
+    }
+
+    function selectDeck(deckId) {
+      activeDeckId = deckId;
+      currentDeckItems = buildDeckItems(deckId);
+      cardIndex = 0;
+      isFlipped = false;
+      renderFlashcardView();
+    }
+
+    function renderFlashcardFront(item) {
+      if (item.isKatakana) {
+        return `<div class="jp-main" lang="ja">${esc(item.kana)}</div>`;
+      }
+      if (item.kanji) {
+        return `<div class="jp-main" lang="ja">${esc(item.kanji)}</div>
+                <div class="jp-furi" lang="ja">${esc(item.kana)}</div>`;
+      }
+      return `<div class="jp-main" lang="ja">${esc(item.kana)}</div>`;
+    }
+
+    function renderDeckGrid() {
+      const grid = document.getElementById("deckGrid");
+      grid.innerHTML = DECKS.map((deck) => {
+        const base = getDeckBase(deck.id);
+        const done = base.filter((k) => memorizedIds.has(k.id)).length;
+        const active = deck.id === activeDeckId ? " active" : "";
+        return `
+          <button class="deck-btn${active}" type="button" data-deck="${deck.id}">
+            <span class="deck-name">${esc(deck.label)}</span>
+            <span class="deck-count">Hafal ${done} / ${base.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".deck-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectDeck(btn.dataset.deck));
+      });
+    }
+
+    function renderFlashcardView() {
+      renderDeckGrid();
+
+      const item = currentDeckItems[cardIndex];
+      const doneCount = currentDeckItems.filter((k) => memorizedIds.has(k.id)).length;
+      const isDone = memorizedIds.has(item.id);
+
+      document.getElementById("deckProgress").textContent =
+        `Hafal: ${doneCount} / ${currentDeckItems.length}`;
+      document.getElementById("cardPosition").textContent =
+        `Kartu ${cardIndex + 1} / ${currentDeckItems.length}`;
+
+      const btnShuffle = document.getElementById("btnShuffle");
+      if (activeDeckId === "all") {
+        btnShuffle.textContent = "Acak Ulang";
+        btnShuffle.classList.add("on");
+        btnShuffle.setAttribute("aria-pressed", "true");
+      } else {
+        btnShuffle.textContent = `Acak: ${shuffleOn ? "ON" : "OFF"}`;
+        btnShuffle.classList.toggle("on", shuffleOn);
+        btnShuffle.setAttribute("aria-pressed", String(shuffleOn));
+      }
+
+      document.getElementById("cardTypeLabel").textContent = DECK_LABELS[item.deck];
+      const statusTag = document.getElementById("cardStatusTag");
+      statusTag.textContent = isDone ? "Sudah hafal" : "Belum hafal";
+      statusTag.className = `status-tag ${isDone ? "done" : "pending"}`;
+
+      const body = document.getElementById("cardBody");
+      const hint = document.getElementById("flipHint");
+      if (!isFlipped) {
+        body.innerHTML = renderFlashcardFront(item);
+        hint.textContent = "Ketuk kartu untuk melihat arti";
+      } else {
+        const sub = item.isKatakana
+          ? item.kana
+          : item.kanji
+            ? `${item.kanji} · ${item.kana}`
+            : item.kana;
+        body.innerHTML = `
+          <div class="meaning-main">${esc(item.meaning)}</div>
+          <div class="meaning-sub" lang="ja">${esc(sub)}</div>
+        `;
+        hint.textContent = "Ketuk kartu untuk kembali ke bahasa Jepang";
+      }
+
+      document.getElementById("btnPrev").disabled = cardIndex === 0;
+      document.getElementById("btnNext").disabled = cardIndex === currentDeckItems.length - 1;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderFlashcardView();
+    }
+
+    function markCurrentCard(memorized) {
+      const item = currentDeckItems[cardIndex];
+      if (memorized) {
+        memorizedIds.add(item.id);
+      } else {
+        memorizedIds.delete(item.id);
+      }
+      saveMemorized(memorizedIds);
+      if (cardIndex < currentDeckItems.length - 1) {
+        cardIndex += 1;
+        isFlipped = false;
+      }
+      renderFlashcardView();
+    }
+
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("flashcard").addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      if (activeDeckId === "all") {
+        currentDeckItems = shuffle(getDeckBase("all"));
+      } else {
+        shuffleOn = !shuffleOn;
+        currentDeckItems = buildDeckItems(activeDeckId);
+      }
+      cardIndex = 0;
+      isFlipped = false;
+      renderFlashcardView();
+    });
+
+    document.getElementById("btnResetDeck").addEventListener("click", () => {
+      getDeckBase(activeDeckId).forEach((k) => memorizedIds.delete(k.id));
+      saveMemorized(memorizedIds);
+      renderFlashcardView();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (cardIndex > 0) {
+        cardIndex -= 1;
+        isFlipped = false;
+        renderFlashcardView();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (cardIndex < currentDeckItems.length - 1) {
+        cardIndex += 1;
+        isFlipped = false;
+        renderFlashcardView();
+      }
+    });
+
+    document.getElementById("btnMemorized").addEventListener("click", () => markCurrentCard(true));
+    document.getElementById("btnUnmemorized").addEventListener("click", () => markCurrentCard(false));
+
+    // ---------- State Soal Pilihan Ganda ----------
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizWrong = [];
+    let quizAnswered = false;
+    let quizStartMs = 0;
+    let timerHandle = null;
+
+    function buildOptions(item) {
+      const sameGroup = shuffle(
+        KOTOBA.filter((k) => k.id !== item.id && k.group === item.group && k.meaning !== item.meaning)
+      );
+      const fallback = shuffle(
+        KOTOBA.filter((k) => k.id !== item.id && k.group !== item.group && k.meaning !== item.meaning)
+      );
+      const picked = [item.meaning];
+      for (const candidate of [...sameGroup, ...fallback]) {
+        if (picked.length === 3) break;
+        if (!picked.includes(candidate.meaning)) {
+          picked.push(candidate.meaning);
+        }
+      }
+      return shuffle(picked);
+    }
+
+    function stopQuizTimer() {
+      if (timerHandle !== null) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    function startQuiz() {
+      stopQuizTimer();
+      quizQuestions = shuffle(KOTOBA).map((item) => ({
+        item,
+        options: buildOptions(item)
+      }));
+      quizIndex = 0;
+      quizScore = 0;
+      quizWrong = [];
+      quizAnswered = false;
+      quizStartMs = Date.now();
+
+      document.getElementById("quizIntro").classList.add("hidden");
+      document.getElementById("quizResult").classList.add("hidden");
+      document.getElementById("quizActive").classList.remove("hidden");
+
+      const timerEl = document.getElementById("quizTimer");
+      timerEl.textContent = "Waktu: 00:00";
+      timerHandle = setInterval(() => {
+        timerEl.textContent = `Waktu: ${formatTime(Date.now() - quizStartMs)}`;
+      }, 250);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const current = quizQuestions[quizIndex];
+      const total = quizQuestions.length;
+      quizAnswered = false;
+
+      document.getElementById("quizCounter").textContent = `Soal ${quizIndex + 1} / ${total}`;
+      document.getElementById("quizProgressFill").style.width = `${(quizIndex / total) * 100}%`;
+      document.getElementById("quizPrompt").innerHTML = current.item.ruby;
+
+      const feedback = document.getElementById("quizFeedback");
+      feedback.className = "feedback hidden";
+      feedback.textContent = "";
+
+      const nextBtn = document.getElementById("btnQuizNext");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = quizIndex === total - 1 ? "Lihat Hasil" : "Soal Berikutnya";
+
+      const optionsEl = document.getElementById("quizOptions");
+      const letters = ["A", "B", "C"];
+      optionsEl.innerHTML = current.options.map((opt, idx) => `
+        <button class="opt-btn" type="button" data-idx="${idx}">
+          <span class="opt-key">${letters[idx]}</span>
+          <span>${esc(opt)}</span>
+        </button>
+      `).join("");
+
+      optionsEl.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleAnswer(Number(btn.dataset.idx)));
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const current = quizQuestions[quizIndex];
+      const correctMeaning = current.item.meaning;
+      const chosenMeaning = current.options[selectedIdx];
+      const isRight = chosenMeaning === correctMeaning;
+
+      if (isRight) {
+        quizScore += 1;
+      } else {
+        quizWrong.push({
+          item: current.item,
+          chosen: chosenMeaning,
+          correct: correctMeaning
+        });
+      }
+
+      document.querySelectorAll("#quizOptions .opt-btn").forEach((btn, idx) => {
+        btn.disabled = true;
+        const text = current.options[idx];
+        if (text === correctMeaning) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isRight) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const feedback = document.getElementById("quizFeedback");
+      feedback.className = `feedback ${isRight ? "ok" : "bad"}`;
+      feedback.textContent = isRight
+        ? `Benar — jawaban: ${correctMeaning}`
+        : `Salah. Jawaban yang benar: ${correctMeaning}`;
+
+      const nextBtn = document.getElementById("btnQuizNext");
+      nextBtn.classList.remove("hidden");
+      nextBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function finishQuiz() {
+      stopQuizTimer();
+      const elapsed = formatTime(Date.now() - quizStartMs);
+      const total = quizQuestions.length;
+
+      document.getElementById("quizActive").classList.add("hidden");
+      document.getElementById("quizResult").classList.remove("hidden");
+
+      document.getElementById("resScore").textContent = `${quizScore} / ${total}`;
+      document.getElementById("resPercent").textContent = `${Math.round((quizScore / total) * 100)}%`;
+      document.getElementById("resTime").textContent = elapsed;
+
+      const wrap = document.getElementById("wrongListWrap");
+      if (quizWrong.length === 0) {
+        wrap.innerHTML = `<p><strong>Tidak ada kotoba yang salah.</strong></p>`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kotoba</th>
+                <th>Jawabanmu</th>
+                <th>Jawaban Benar</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${quizWrong.map((w) => `
+                <tr>
+                  <td class="wrong-jp" lang="ja">${w.item.ruby}</td>
+                  <td>${esc(w.chosen)}</td>
+                  <td><strong>${esc(w.correct)}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
+    document.getElementById("btnRetryQuiz").addEventListener("click", startQuiz);
+    document.getElementById("btnQuizNext").addEventListener("click", () => {
+      if (quizIndex < quizQuestions.length - 1) {
+        quizIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    // ---------- Navigasi 2 Menu ----------
+    function switchTab(mode) {
+      const isFlash = mode === "flashcard";
+      document.getElementById("tabFlashcard").classList.toggle("active", isFlash);
+      document.getElementById("tabQuiz").classList.toggle("active", !isFlash);
+      document.getElementById("viewFlashcard").classList.toggle("hidden", !isFlash);
+      document.getElementById("viewQuiz").classList.toggle("hidden", isFlash);
+    }
+
+    document.getElementById("tabFlashcard").addEventListener("click", () => switchTab("flashcard"));
+    document.getElementById("tabQuiz").addEventListener("click", () => switchTab("quiz"));
+
+    probeStorage();
+    selectDeck("subjek");
+  </script>
+</body>
+</html>
